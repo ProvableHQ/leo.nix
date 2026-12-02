@@ -1,4 +1,4 @@
-latest = "4.13.1"
+latest = "5.0.0"
 
 [versions]
 [versions."4.0.0"]
@@ -217,3 +217,10 @@ binary = "snarkos"
 tag = "v4.9.1"
 [versions."4.9.1".targets]
 x86_64-unknown-linux-gnu = "sha256-zJSh/v99bMCRWGiyR1SGJ937qljC5YyGhRJfX7wrFnU="
+[versions."5.0.0"]
+archive_url_template = "https://github.com/ProvableHQ/snarkOS/releases/download/v5.0.0/aleo-v5.0.0-{target}.zip"
+binary = "snarkos"
+tag = "v5.0.0"
+[versions."5.0.0".targets]
+aarch64-apple-darwin = "sha256-E32jTKUS6iGjwgfIsutc0D0+eUfpxAOH1oTtD+kFaGk="
+x86_64-unknown-linux-gnu = "sha256-cTnufir29xytVkowIq4I/0VCPYBftphv1tPciHmUYvc="
