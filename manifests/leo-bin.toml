@@ -132,6 +132,16 @@ leo-lsp = "4.4.6"
 aarch64-apple-darwin = "sha256-HZe0xIDgdlddNjsxDRXuaGTPF/eZcaa5hdLvkWks3h8="
 x86_64-apple-darwin = "sha256-0QflUtFvkLlkknxVqoZ/IFNH3SNpZK1b9iqczyPk4pI="
 x86_64-unknown-linux-gnu = "sha256-G4j2u+CiNmwLODEUBEhKtPEiIV6/CgQXKTdoWG/D4rc="
+[components.leo-fmt.versions."4.5.0"]
+archive_url_template = "https://github.com/ProvableHQ/leo/releases/download/leo-fmt-v4.5.0/leo-fmt-v4.5.0-{target}.zip"
+tag = "leo-fmt-v4.5.0"
+[components.leo-fmt.versions."4.5.0".compat]
+leo-lang = "4.5.0"
+leo-lsp = "4.5.0"
+[components.leo-fmt.versions."4.5.0".targets]
+aarch64-apple-darwin = "sha256-OO9Ulax4knCYIOXEj71r+4s7mQp881+Py4G2pCFXaUk="
+x86_64-apple-darwin = "sha256-WdzumhAtXMwYOOzSq8idtZQ2dffRH/84fjNoGp5oiQ0="
+x86_64-unknown-linux-gnu = "sha256-S7OAa2LdDyE6RtonFiFpJI/c1WxcR6dQqZ6cG3C6xNI="
 [components.leo-lang]
 binaries = ["leo"]
 [components.leo-lang.versions]
@@ -255,6 +265,16 @@ leo-lsp = "4.4.6"
 aarch64-apple-darwin = "sha256-0UmUFGg99GZAnkw0jNKgf+/1MBOslwcnNZfNJCgvGSQ="
 x86_64-apple-darwin = "sha256-hGXbpBx38STy3uqjZax0ZX7jmBZtHK/1BMPSHmMTJvI="
 x86_64-unknown-linux-gnu = "sha256-eIjuLwNVRZDZrJ1hugKo0IM+N7WyRmb3mnNTF6CtiQI="
+[components.leo-lang.versions."4.5.0"]
+archive_url_template = "https://github.com/ProvableHQ/leo/releases/download/leo-lang-v4.5.0/leo-lang-v4.5.0-{target}.zip"
+tag = "leo-lang-v4.5.0"
+[components.leo-lang.versions."4.5.0".compat]
+leo-fmt = "4.5.0"
+leo-lsp = "4.5.0"
+[components.leo-lang.versions."4.5.0".targets]
+aarch64-apple-darwin = "sha256-IEtWlvYqdf5q9lVjULzjS5xnYzFSvxFSUjYZlHJ7kB8="
+x86_64-apple-darwin = "sha256-VYmoKnmlvGs1PBknpRI271zn0S/y3NXcOdzh9RULv18="
+x86_64-unknown-linux-gnu = "sha256-mEL+AZ7kZN2ez9JCTcT/f7/f2LHEkpswtWsqD9izeP0="
 [components.leo-lsp]
 binaries = ["leo-lsp"]
 [components.leo-lsp.versions]
@@ -375,8 +395,18 @@ leo-lang = "4.4.6"
 aarch64-apple-darwin = "sha256-nYICc9b1cMd6IsaNdXdi2HiDDhA2VovaSl+45vCbrfk="
 x86_64-apple-darwin = "sha256-O3Cuh2IG8dlFSqyjZb4uOus7xvpEeJnjDPnvPhz5/iM="
 x86_64-unknown-linux-gnu = "sha256-d0W9g5LXu4ZPb/SSLT/HYd92ENrBnTBVvPzmYHcOqDo="
+[components.leo-lsp.versions."4.5.0"]
+archive_url_template = "https://github.com/ProvableHQ/leo/releases/download/leo-lsp-v4.5.0/leo-lsp-v4.5.0-{target}.zip"
+tag = "leo-lsp-v4.5.0"
+[components.leo-lsp.versions."4.5.0".compat]
+leo-fmt = "4.5.0"
+leo-lang = "4.5.0"
+[components.leo-lsp.versions."4.5.0".targets]
+aarch64-apple-darwin = "sha256-6lE2jhIUzWXSf0Yw1zhctGsKK0muf0YAkHIbadRvxGM="
+x86_64-apple-darwin = "sha256-qf0fEHjV/et2EV2oA0xrTETTmNULOCMFfeN7fdjq0tQ="
+x86_64-unknown-linux-gnu = "sha256-f0dsaId9tCGk/siAQXrHkomxKzIFPqncWS1jEQB+R98="
 
 [latest]
-leo-fmt = "4.4.6"
-leo-lang = "4.4.6"
-leo-lsp = "4.4.6"
+leo-fmt = "4.5.0"
+leo-lang = "4.5.0"
+leo-lsp = "4.5.0"
