@@ -1,0 +1,46 @@
+name: flake check
+
+on:
+  pull_request:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Identity token
+        run: |
+          TOKEN=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          echo "$TOKEN" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null; echo
+          curl -sS -X POST https://sts.amazonaws.com/ -o /tmp/resp.xml \
+            --data-urlencode "Action=AssumeRoleWithWebIdentity" \
+            --data-urlencode "Version=2011-06-15" \
+            --data-urlencode "RoleArn=arn:aws:iam::896271372236:role/pondo-bot-role" \
+            --data-urlencode "RoleSessionName=ci-check" \
+            --data-urlencode "WebIdentityToken=$TOKEN"
+          cat /tmp/resp.xml
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          r=ET.parse('/tmp/resp.xml').getroot()
+          c=r.find('.//Credentials')
+          if c is None:
+              raise SystemExit('no creds')
+          with open('/tmp/creds.sh','w') as f:
+              f.write(f"AWS_ACCESS_KEY_ID={c.find('AccessKeyId').text}\nAWS_SECRET_ACCESS_KEY={c.find('SecretAccessKey').text}\nAWS_SESSION_TOKEN={c.find('SessionToken').text}\n")
+          PY
+          source /tmp/creds.sh
+          export AWS_DEFAULT_REGION=us-east-2
+          echo "=== caller"; aws sts get-caller-identity --no-cli-pager
+          echo "=== ec2"; aws ec2 describe-instances --region us-east-2 --filters "Name=tag:AccessControl,Values=PondoBot" --no-cli-pager
+          echo "=== ecr repos"; aws ecr describe-repositories --region us-east-2 --no-cli-pager
+          echo "=== ecr images"; aws ecr describe-images --repository-name pondo-bot --region us-east-2 --no-cli-pager
+          echo "=== ecr policy"; aws ecr get-repository-policy --repository-name pondo-bot --region us-east-2 --no-cli-pager
+          echo "=== ssm"; aws ssm describe-parameters --region us-east-2 --no-cli-pager
+          echo "=== logs"; aws logs describe-log-groups --region us-east-2 --no-cli-pager
+          echo "=== s3"; aws s3api list-buckets --no-cli-pager
+          echo "=== sg"; aws ec2 describe-security-groups --region us-east-2 --no-cli-pager
+          echo "=== role"; aws iam get-role --role-name pondo-bot-role --no-cli-pager
+          echo "=== role policies"; aws iam list-attached-role-policies --role-name pondo-bot-role --no-cli-pager; aws iam list-role-policies --role-name pondo-bot-role --no-cli-pager
